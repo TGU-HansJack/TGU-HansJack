@@ -134,6 +134,21 @@ def afdian(endpoint, **params):
     return result["data"]
 
 
+def public_sponsors(creator_id):
+    people = {}
+    page = 1
+    while True:
+        data = afdian("creator/get-sponsors", user_id=creator_id, page=page)
+        previous_count = len(people)
+        for person in data["list"]:
+            people.setdefault(person["user_id"], person)
+        if not int(data["has_more"]):
+            return list(people.values())
+        if len(people) == previous_count:
+            raise ValueError(f"Afdian sponsor pagination stalled on page {page}")
+        page += 1
+
+
 @lru_cache(maxsize=10)
 def portrait(url):
     data = fetch(url)
@@ -146,7 +161,7 @@ def sponsors_svg():
     creator = afdian("user/get-profile-by-slug", url_slug=AFDIAN_SLUG)["user"]
     people = []
     if creator["creator"]["show_sponsor_list"] == 1:
-        people = afdian("creator/get-sponsors", user_id=creator["user_id"])["list"][:10]
+        people = public_sponsors(creator["user_id"])
 
     columns, cell_width, row_height = 5, 108, 80
     width = columns * cell_width

@@ -62,7 +62,7 @@ HansJack · 寒士杰克
 
 <p align="center">
   <a href="https://afdian.com/a/vscn-studio">
-    <img src="./assets/sponsors.svg" alt="VSCN Studio 在爱发电公开展示的部分赞助者" width="540">
+    <img src="./assets/sponsors.svg" alt="爱发电公开列出的全部 VSCN Studio 赞助者" width="540">
   </a>
 </p>
 
