@@ -1,0 +1,40 @@
+name: Update profile
+
+on:
+  schedule:
+    - cron: "23 19 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - README.md
+      - scripts/update_profile.py
+      - .github/workflows/update-profile.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-profile
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Refresh statistics, contribution calendar and public sponsors
+        run: python3 scripts/update_profile.py
+      - name: Publish changes
+        run: |
+          git add -- assets/*.svg
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh profile statistics and sponsors"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
