@@ -28,9 +28,9 @@ HansJack · 寒士杰克
 ### 我正在维护
 
 - [复古物语中文社区网站](https://vintagestory.top/)
-- 游戏服务器（社区养老服、文明模拟测试服）
-- 一系列模组（文明模拟整合包、导演回放录制、简单语音聊天）
-- 一系列工具（开服软件、模组库插件、汉化平台）
+- 游戏服务器（[社区养老服](https://vintagestory.top/t/topic/361)、[文明模拟测试服](https://vintagestory.top/t/topic/778)）
+- 一系列模组（文明模拟整合包、[导演回放录制](https://mods.vintagestory.at/vsdirector)、[简单语音聊天](https://mods.vintagestory.at/simplevoicechat)）
+- 一系列工具（[开服软件](https://mods.vintagestory.at/launchergo#tab-files)、[模组库插件](https://github.com/vscn-studio/discourse-vsmod)、[汉化平台](https://github.com/vscn-studio/discourse-vslocalization)）
 
 ## Statistics
 
